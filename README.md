@@ -1,78 +1,58 @@
-# AI Business Intelligence: Superstore Sales Forecasting
+# AI Business Intelligence – Superstore Sales Forecasting
 
 ## Project Overview
 
-This project focuses on developing an AI-powered Business Intelligence solution using historical Superstore sales data. It combines data analysis, time-series forecasting, machine learning techniques, and business intelligence visualization to understand historical sales performance and predict future sales.
+This project focuses on building an AI-driven Business Intelligence solution using the Sample Superstore dataset.
 
-The project evaluates multiple time-series forecasting models and uses the forecasting results to support business planning and decision-making. An interactive Excel dashboard is developed to present important business KPIs, sales trends, regional performance, category analysis, and future sales forecasts.
+The objective is to analyze historical sales performance, identify sales trends and seasonal patterns, compare different time-series forecasting models, and predict future sales.
 
-## Project Objectives
-
-- Analyze historical Superstore sales data.
-- Perform data cleaning and exploratory data analysis.
-- Identify monthly and seasonal sales patterns.
-- Develop and compare multiple time-series forecasting models.
-- Evaluate forecasting performance using statistical metrics.
-- Generate future sales predictions for 2018.
-- Build an Excel dashboard to communicate business insights.
+The project combines Python-based data analysis and forecasting with Microsoft Excel dashboard visualization to convert historical business data into meaningful insights.
 
 ## Dataset
 
 The project uses the Sample Superstore dataset.
 
-**Dataset characteristics:**
-- 9,994 records
-- 21 columns
-- Transaction-level sales information
-- Historical order dates from 2014 to 2017
+- Total records: 9,994
+- Total columns: 21
+- Historical period: 2014–2017
+- Data type: Retail transaction-level sales data
 
-Important features include:
-- Order Date
-- Sales
-- Profit
-- Category
-- Sub-Category
-- Region
-- State
-- Order ID
+Important columns include Order Date, Sales, Profit, Order ID, Category, Sub-Category, Region, and State.
 
 ## Project Workflow
 
 ### 1. Data Preparation
-- Data loading and inspection
-- Missing-value analysis
-- Duplicate detection and handling
-- Data type conversion
-- Data cleaning and preparation
+- Loaded and inspected the dataset.
+- Checked missing values and duplicate records.
+- Performed data cleaning and preprocessing.
+- Prepared data for exploratory analysis and forecasting.
 
 ### 2. Exploratory Data Analysis
-- Sales and profit analysis
-- Category and sub-category performance
-- Regional sales analysis
-- Monthly sales trends
-- Historical business performance
+- Analyzed sales and profit.
+- Examined category and sub-category performance.
+- Explored regional sales distribution.
+- Analyzed monthly sales trends.
 
 ### 3. Time-Series Forecasting
 
-Five forecasting approaches were evaluated:
+Monthly sales data was created from the historical transaction records, resulting in 48 monthly observations from January 2014 to December 2017.
 
-1. Seasonal Naive Forecasting
+The following forecasting approaches were evaluated:
+
+1. Seasonal Naive
 2. Holt-Winters Exponential Smoothing
 3. ARIMA
 4. SARIMA
 5. Prophet
 
-Historical sales were aggregated into monthly observations to create a time series containing 48 monthly records from January 2014 to December 2017.
-
 ### 4. Model Evaluation
 
-The forecasting models were evaluated using:
+The models were evaluated using a 2017 testing period.
 
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- Mean Absolute Percentage Error (MAPE)
-
-### Model Comparison
+Evaluation metrics:
+- MAE (Mean Absolute Error)
+- RMSE (Root Mean Squared Error)
+- MAPE (Mean Absolute Percentage Error)
 
 | Model | MAE | RMSE | MAPE |
 |---|---:|---:|---:|
@@ -82,27 +62,30 @@ The forecasting models were evaluated using:
 | SARIMA | 13580.18 | 16260.70 | 26.84% |
 | Prophet | 11644.26 | 14393.83 | 20.80% |
 
-**Key finding:** Holt-Winters achieved the lowest MAE and RMSE, while Prophet achieved the lowest MAPE.
-
-Holt-Winters was selected for the final forecasting stage based on its overall error performance.
+**Model comparison findings:**
+- Holt-Winters achieved the lowest MAE and RMSE.
+- Prophet achieved the lowest MAPE.
+- Holt-Winters was selected for the final forecasting stage based on its overall error performance.
 
 ### 5. Future Sales Forecasting
 
-The selected Holt-Winters model was fitted using the complete historical monthly sales series from 2014 to 2017 to generate monthly sales forecasts for 2018.
+The selected Holt-Winters model was fitted using the complete historical monthly sales data from 2014–2017.
 
-### 6. Business Intelligence Dashboard
+It generated monthly sales forecasts for January–December 2018.
 
-An Excel dashboard was developed to present the analysis and forecasting outcomes.
+### 6. Excel Business Intelligence Dashboard
+
+An Excel dashboard was created using the exported CSV files.
 
 Dashboard components:
-- Total Sales KPI
-- Total Profit KPI
-- Total Orders KPI
-- 2018 Forecast KPI
+- Total Sales
+- Total Profit
+- Total Orders
+- 2018 Forecast
 - Monthly Sales Trend
 - Sales by Category
 - Sales by Region
-- 2017 Actual vs 2018 Forecast comparison
+- 2017 Actual vs 2018 Forecast
 
 ## Tools and Technologies
 
@@ -116,42 +99,32 @@ Dashboard components:
 - Prophet
 - Scikit-learn
 - Microsoft Excel
-- GitHub
 
-## Project Structure
+## Repository Structure
 
 ```text
 AI-Business-Intelligence-Sales-Forecasting/
 │
-├── 01_Data/
-├── 02_Notebooks/
-├── 03_Model_Results/
-├── 04_Excel_Dashboard/
-├── 05_Documentation/
+├── data/
+│   ├── sales_data.csv
+│   ├── monthly_sales.csv
+│   └── forecast_2018.csv
+│
+├── notebook/
+│   └── AI_Business_Intelligence.ipynb
+│
+├── dashboard/
+│   └── Sales_Forecasting_Dashboard.xlsx
 │
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Business Insights
-
-This project demonstrates how historical sales data can be transformed into useful business intelligence.
-
-The forecasting analysis helps identify:
-- Historical sales trends
-- Seasonal sales patterns
-- Differences in forecasting model performance
-- Expected future sales
-- Potential support for sales planning and business decisions
-
 ## Conclusion
 
-The project integrates data analytics, time-series forecasting, model evaluation, and Excel-based business intelligence into one end-to-end workflow.
+This project demonstrates an end-to-end Business Intelligence workflow, combining data cleaning, exploratory analysis, time-series forecasting, model evaluation, and Excel dashboard development.
 
-By comparing five forecasting approaches, the project identifies Holt-Winters as the selected model for generating the 2018 sales forecast based on MAE and RMSE performance. The Excel dashboard provides a business-friendly view of historical performance and forecasted sales.
+The comparison of five forecasting approaches helped identify Holt-Winters as the selected model for the 2018 sales forecast based on MAE and RMSE performance.
 
-## Author
-Kusum Jangir
-
-Developed as an end-to-end Data Science and Business Intelligence portfolio project.
+The final Excel dashboard presents historical business performance and forecast results in an accessible visual format.
